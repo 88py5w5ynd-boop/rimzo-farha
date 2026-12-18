@@ -77,7 +77,7 @@
       var sec = F.sectionOf(p.sectionId, data);
       return '<article class="product" data-id="' + p.id + '">' +
         '<div class="product-media">' + mediaHTML(p) +
-        (off ? '<span class="badge-off">-' + off + '٪</span>' : '') +
+        (off ? '<span class="badge-off" dir="ltr">-' + off + '%</span>' : '') +
         '</div>' +
         '<div class="product-body">' +
         '<p class="product-sec">' + escapeHTML(sec ? sec.name : '') + '</p>' +

@@ -196,6 +196,12 @@ body.modal-open{overflow:hidden}
 .ad-img-actions small{font-size:.72rem;color:var(--ink-soft);line-height:1.5}
 .ad-img-actions .ad-btn{font-size:.82rem;padding:.5rem .8rem}
 
+@media (max-width:480px){
+  .ad-row{flex-wrap:wrap}
+  .ad-row-main{flex-basis:calc(100% - 66px)}
+  .ad-row-actions{width:100%;justify-content:flex-start;margin-top:.15rem}
+}
+
 @media (min-width:720px){
   .ad-modal{align-items:center;padding:1.5rem}
   .ad-modal-card{border-radius:22px;max-height:88vh}
