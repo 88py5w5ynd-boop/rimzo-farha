@@ -104,7 +104,7 @@ function boot() {
 
   /* ---------- table ---------- */
   const table = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.35, 2.45, 0.14, 40),
+    new THREE.CylinderGeometry(3.1, 3.2, 0.14, 40),
     mat(C.table, { roughness: 0.85 })
   );
   table.position.y = -0.07;
@@ -123,7 +123,7 @@ function boot() {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.2, 4.2),
+      new THREE.PlaneGeometry(5.4, 5.4),
       new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
     );
     m.rotation.x = -Math.PI / 2;
@@ -131,26 +131,42 @@ function boot() {
     group.add(m);
   })();
 
-  /* ---------- gift box ---------- */
-  const boxGeo = new THREE.BoxGeometry(1.9, 1.1, 1.9);
-  const box = new THREE.Mesh(boxGeo, mat(C.box, { roughness: 0.7 }));
-  box.position.y = 0.55;
-  group.add(box);
+  /* ---------- gift box (مفتوحة من فوق: ٤ حيطان + قاع) ---------- */
+  const W = 1.9, H = 1.1, T = 0.07;
+  const boxMat = mat(C.box, { roughness: 0.7 });
+  const boxMatSide = mat(C.boxSide, { roughness: 0.72 });
+  const box = new THREE.Group();
 
-  /* dark interior so the opening reads as a cavity */
+  const bottom = new THREE.Mesh(new THREE.BoxGeometry(W, T, W), boxMatSide);
+  bottom.position.y = T / 2;
+  box.add(bottom);
+
+  const wallFB = new THREE.Mesh(new THREE.BoxGeometry(W, H, T), boxMat);
+  wallFB.position.set(0, H / 2, W / 2 - T / 2);
+  const wallBK = wallFB.clone();
+  wallBK.position.z = -(W / 2 - T / 2);
+  const wallSD = new THREE.Mesh(new THREE.BoxGeometry(T, H, W - T * 2), boxMat);
+  wallSD.position.set(W / 2 - T / 2, H / 2, 0);
+  const wallSD2 = wallSD.clone();
+  wallSD2.position.x = -(W / 2 - T / 2);
+  box.add(wallFB, wallBK, wallSD, wallSD2);
+
+  /* أرضية العلبة من جوه (غامقة) */
   const inner = new THREE.Mesh(
-    new THREE.BoxGeometry(1.72, 0.06, 1.72),
+    new THREE.BoxGeometry(W - T * 2, 0.02, W - T * 2),
     mat(C.dark, { roughness: 0.95 })
   );
-  inner.position.y = 1.02;
-  group.add(inner);
+  inner.position.y = T + 0.01;
+  box.add(inner);
+  group.add(box);
 
   /* lid */
+  const lidMat = mat(C.lid, { roughness: 0.66, transparent: true });
+  const lidMatSide = mat(C.boxSide, { roughness: 0.7, transparent: true });
   const lid = new THREE.Group();
-  const lidSlab = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.2, 2.02), mat(C.lid, { roughness: 0.66 }));
-  lidSlab.position.y = 0;
+  const lidSlab = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.2, 2.02), lidMat);
   lid.add(lidSlab);
-  const lidLip = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 1.9), mat(C.boxSide, { roughness: 0.7 }));
+  const lidLip = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 1.9), lidMatSide);
   lidLip.position.y = -0.13;
   lid.add(lidLip);
   lid.position.set(0, 1.2, 0);
@@ -186,8 +202,8 @@ function boot() {
     color: 0xffd9a0, transparent: true, opacity: 0, side: THREE.DoubleSide,
     blending: THREE.AdditiveBlending, depthWrite: false
   });
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 1.15, 2.4, 18, 1, true), beamMat);
-  beam.position.y = 2.15;
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.9, 1.9, 16, 1, true), beamMat);
+  beam.position.y = 1.95;
   group.add(beam);
 
   /* ---------- plate ---------- */
@@ -258,22 +274,25 @@ function boot() {
     bow.rotation.y = 2.2 * r;
     bow.scale.setScalar(1 - 0.4 * r);
 
-    /* lid: up, then set down beside the box */
+    /* lid: بيرتفع ويتشال، وبيخف بعدها */
     const l1 = seg(p, 0.1, 0.38);
-    const l2 = seg(p, 0.38, 0.66);
-    lid.position.y = 1.2 + 1.1 * l1 - 2.15 * l2;
-    lid.position.x = -1.85 * l2;
-    lid.position.z = -0.15 * l2;
-    lid.rotation.x = -0.5 * l1 + 0.5 * l2;
-    lid.rotation.z = 0.3 * l2;
+    const l2 = seg(p, 0.38, 0.7);
+    lid.position.y = 1.2 + 1.15 * l1 + 0.5 * l2;
+    lid.position.x = -1.0 * l2;
+    lid.position.z = -0.55 * l2;
+    lid.rotation.x = -0.55 * l1 - 0.3 * l2;
+    lid.rotation.z = 0.28 * l2;
+    lidMat.opacity = 1 - seg(p, 0.56, 0.8);
+    lidMatSide.opacity = lidMat.opacity;
+    lid.visible = lidMat.opacity > 0.02;
 
     /* warm glow from inside */
-    glow.intensity = 1 + 26 * seg(p, 0.14, 0.46);
+    glow.intensity = 0.8 + 9 * seg(p, 0.14, 0.46);
 
     /* light beam */
-    const b = seg(p, 0.16, 0.5) * (1 - seg(p, 0.8, 1));
-    beamMat.opacity = 0.3 * b;
-    beam.scale.setScalar(0.55 + 0.65 * seg(p, 0.16, 0.5));
+    const b = seg(p, 0.16, 0.44) * (1 - seg(p, 0.5, 0.72));
+    beamMat.opacity = 0.13 * b;
+    beam.scale.setScalar(0.55 + 0.6 * seg(p, 0.16, 0.44));
 
     /* plate grows in */
     const pl = seg(p, 0.28, 0.5);
@@ -311,9 +330,9 @@ function boot() {
     const aspect = w / h;
     camera.aspect = aspect;
     const portrait = aspect < 1;
-    camera.fov = portrait ? 46 : 34;
-    camera.position.set(0, portrait ? 2.75 : 2.5, portrait ? 6.9 : 6.0);
-    camera.lookAt(0, 1.08, 0);
+    camera.fov = portrait ? 45 : 34;
+    camera.position.set(0, portrait ? 2.55 : 2.3, portrait ? 6.2 : 5.45);
+    camera.lookAt(0, 0.95, 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }

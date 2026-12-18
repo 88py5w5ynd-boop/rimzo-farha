@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فرحة بحري — توزيعات وهدايا مناسبات في إسكندرية</title>
-<meta name="description" content="فرحة بحري: توزيعات وهدايا مناسبات في إسكندرية — ميلاد، سبوع، فرقان، تخرج، رمضان وعيد. تجهيز وتغليف بإيدينا، والطلب على واتساب.">
+<meta name="description" content="فرحة بحري: توزيعات وهدايا مناسبات في إسكندرية — ميلاد، سبوع، فرقان، تخرج، رمضان وعيد. اختار من المتجر وابعت طلبك على واتساب.">
 <meta name="theme-color" content="#0E1B18">
 <meta property="og:title" content="فرحة بحري — توزيعات وهدايا مناسبات">
 <meta property="og:description" content="توزيعات ميلاد وسبوع وفرقان وتخرج ورمضان وعيد، بتغليف يدوي وذوق بحري. الطلب على واتساب.">
@@ -15,6 +15,7 @@
 <link rel="preload" href="assets/fonts/Almarai-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/shop.css">
 </head>
 <body>
 
@@ -33,22 +34,28 @@
         </svg>
       </span>
       <span class="brand-text">
-        <span class="brand-name">فرحة بحري</span>
+        <span class="brand-name" data-brand>فرحة بحري</span>
         <span class="brand-sub">توزيعات وهدايا مناسبات</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="أقسام الموقع">
+      <a href="#shop">المتجر</a>
       <a href="#occasions">المناسبات</a>
       <a href="#how">إزاي بنجهّز</a>
-      <a href="#ideas">أفكار</a>
       <a href="#faq">أسئلة</a>
     </nav>
 
-    <a class="btn btn-wa btn-sm" data-wa-link href="#order">
-      <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.44 9.44 0 0 0 4.64 1.2h.01c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm0 17.05h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.9.76.77-2.83-.19-.3a7.87 7.87 0 0 1-1.2-4.19c0-4.35 3.54-7.88 7.89-7.88 2.1 0 4.08.82 5.57 2.31a7.83 7.83 0 0 1 2.31 5.58c0 4.35-3.54 7.82-7.93 7.82Zm4.33-5.86c-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
-      <span>واتساب</span>
-    </a>
+    <div class="header-actions">
+      <button class="cart-btn" data-open-cart aria-label="سلة الطلب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.2 7V5.6a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span class="cart-count is-empty" data-cart-count>0</span>
+      </button>
+      <a class="btn btn-wa btn-sm" data-wa-link href="#order">
+        <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.44 9.44 0 0 0 4.64 1.2h.01c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm0 17.05h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.9.76.77-2.83-.19-.3a7.87 7.87 0 0 1-1.2-4.19c0-4.35 3.54-7.88 7.89-7.88 2.1 0 4.08.82 5.57 2.31a7.83 7.83 0 0 1 2.31 5.58c0 4.35-3.54 7.82-7.93 7.82Zm4.33-5.86c-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
+        <span>واتساب</span>
+      </a>
+    </div>
   </div>
 </header>
 
@@ -65,7 +72,7 @@
           <h1>توزيعات وهدايا مناسبات <span class="hl">على ذوقك</span></h1>
           <p class="lead">ميلاد، سبوع، فرقان، تخرج، رمضان وعيد. بنجهّز التوزيعة ونغلّفها بإيدينا، بشكل يليق بالمناسبة وباللي هتستقبله في بيتك.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-wa-link href="#order">اطلب توزيعتك</a>
+            <a class="btn btn-primary" href="#shop">اطلب من المتجر</a>
             <a class="btn btn-ghost" href="#occasions">شوف المناسبات</a>
           </div>
           <ul class="hero-meta">
@@ -112,8 +119,29 @@
     </div>
   </div>
 
+  <!-- ============ SHOP ============ -->
+  <section class="section section-shop" id="shop">
+    <div class="wrap">
+      <header class="sec-head shop-head reveal">
+        <div>
+          <p class="kicker">المتجر</p>
+          <h2>توزيعات جاهزة تطلبها دلوقتي</h2>
+          <p class="sec-sub">اختار من التوزيعات، ضيف اللي يعجبك في السلة، وابعت الطلب على واتساب بالإجمالي.</p>
+        </div>
+        <button class="btn btn-cart" data-open-cart type="button">
+          السلة
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </header>
+
+      <div class="chips" id="shopChips" role="group" aria-label="أقسام المتجر"></div>
+      <div class="products" id="shopGrid"></div>
+      <p class="shop-note">الأسعار للنسخة الأساسية. أي تعديل في المحتوى أو التغليف بيتظبط في السعر على واتساب قبل التنفيذ.</p>
+    </div>
+  </section>
+
   <!-- ============ OCCASIONS ============ -->
-  <section class="section" id="occasions">
+  <section class="section section-alt" id="occasions">
     <div class="wrap">
       <header class="sec-head reveal">
         <p class="kicker">المناسبات</p>
@@ -180,7 +208,7 @@
   </section>
 
   <!-- ============ HOW ============ -->
-  <section class="section section-alt" id="how">
+  <section class="section" id="how">
     <div class="wrap">
       <header class="sec-head reveal">
         <p class="kicker">إزاي بنجهّز</p>
@@ -212,7 +240,7 @@
   </section>
 
   <!-- ============ IDEAS ============ -->
-  <section class="section" id="ideas">
+  <section class="section section-alt" id="ideas">
     <div class="wrap">
       <header class="sec-head reveal">
         <p class="kicker">أفكار</p>
@@ -264,26 +292,54 @@
     </div>
   </section>
 
-  <!-- ============ ORDER ============ -->
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <header class="sec-head reveal">
+        <p class="kicker">أسئلة</p>
+        <h2>أسئلة بتتكرر</h2>
+      </header>
+      <div class="faq">
+        <details class="reveal">
+          <summary>الأسعار على الموقع نهائية؟</summary>
+          <p>الأسعار للنسخة الأساسية من كل توزيعة. لو عايز تعديل في المحتوى أو التغليف أو عدد أكبر، بنقولك السعر النهائي على واتساب قبل ما نبدأ.</p>
+        </details>
+        <details class="reveal">
+          <summary>أحجز قبل المناسبة بكام؟</summary>
+          <p>الأفضل ٥ أيام على الأقل، وفي المواسم (رمضان والأعياد) من ١٠ أيام، عشان نلحق التجهيز والتغليف على راحتنا.</p>
+        </details>
+        <details class="reveal">
+          <summary>بتوصلوا بره إسكندرية؟</summary>
+          <p>التوصيل داخل إسكندرية. لو بره المدينة بنسلّم لشركة الشحن بعد الاتفاق، وبنغلّف بشكل يتحمل السفر.</p>
+        </details>
+        <details class="reveal">
+          <summary>أقدر أعدّل التوزيعة؟</summary>
+          <p>أيوه. الألوان والورق والمحتوى كلهم بيتظبطوا على مناسبتك، وبنبعتلك صورة قبل التسليم عشان توافق.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM ORDER ============ -->
   <section class="section section-order" id="order">
     <div class="wrap order-grid">
       <div class="order-copy reveal">
-        <p class="kicker">الطلب</p>
-        <h2>ابعت تفاصيل المناسبة على واتساب</h2>
-        <p class="sec-sub">املا الخانات اللي تعرفها وهنفتحلك واتساب برسالة جاهزة — أو كلّمنا على طول.</p>
+        <p class="kicker">طلب مخصوص</p>
+        <h2>عايز حاجة مش في المتجر؟</h2>
+        <p class="sec-sub">ابعت تفاصيل المناسبة وهنجهّزها على مقاسك — أو كلّمنا على واتساب على طول.</p>
 
         <div class="info-card">
           <div class="info-row">
             <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></span>
-            <div><strong>واتساب</strong><span class="mono" dir="ltr">0100 0000 0000</span></div>
+            <div><strong>واتساب</strong><span class="mono" dir="ltr" data-phone-pretty>0100 0000 0000</span></div>
           </div>
           <div class="info-row">
             <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-            <div><strong>المواعيد</strong><span>يوميًا من ١٠ الصبح لـ ١٠ بالليل</span></div>
+            <div><strong>المواعيد</strong><span data-hours>يوميًا من ١٠ الصبح لـ ١٠ بالليل</span></div>
           </div>
           <div class="info-row">
             <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.9 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-            <div><strong>المكان</strong><span>إسكندرية — استلام من الورشة أو توصيل داخل المدينة</span></div>
+            <div><strong>المكان</strong><span data-area>إسكندرية — استلام من الورشة أو توصيل داخل المدينة</span></div>
           </div>
         </div>
       </div>
@@ -326,57 +382,46 @@
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq">
-    <div class="wrap wrap-narrow">
-      <header class="sec-head reveal">
-        <p class="kicker">أسئلة</p>
-        <h2>أسئلة بتتكرر</h2>
-      </header>
-      <div class="faq">
-        <details class="reveal">
-          <summary>الأسعار إزاي؟</summary>
-          <p>السعر بيعتمد على التوزيعة والعدد. تبعتلنا التفاصيل على واتساب ونرد عليك بسعر واضح قبل ما نبدأ أي شغل.</p>
-        </details>
-        <details class="reveal">
-          <summary>أحجز قبل المناسبة بكام؟</summary>
-          <p>الأفضل ٥ أيام على الأقل، وفي المواسم (رمضان والأعياد) من ١٠ أيام، عشان نلحق التجهيز والتغليف على راحتنا.</p>
-        </details>
-        <details class="reveal">
-          <summary>بتوصلوا بره إسكندرية؟</summary>
-          <p>التوصيل داخل إسكندرية. لو بره المدينة بنسلّم لشركة الشحن بعد الاتفاق، وبنغلّف بشكل يتحمل السفر.</p>
-        </details>
-        <details class="reveal">
-          <summary>أقدر أعدّل التوزيعة؟</summary>
-          <p>أيوه. الألوان والورق والمحتوى كلهم بيتظبطوا على مناسبتك، وبنبعتلك صورة قبل التسليم عشان توافق.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <span class="brand-name">فرحة بحري</span>
+      <span class="brand-name" data-brand>فرحة بحري</span>
       <p>توزيعات وهدايا مناسبات — إسكندرية</p>
     </div>
     <nav class="footer-nav" aria-label="روابط">
+      <a href="#shop">المتجر</a>
       <a href="#occasions">المناسبات</a>
       <a href="#how">إزاي بنجهّز</a>
-      <a href="#ideas">أفكار</a>
-      <a href="#order">الطلب</a>
+      <a href="#order">طلب مخصوص</a>
     </nav>
-    <p class="footer-note">موقع ديمو للعرض — الأرقام والبيانات تجريبية.</p>
+    <p class="footer-note">
+      موقع ديمو للعرض — الأرقام والبيانات تجريبية.
+      <a class="footer-admin" href="admin.html">لوحة الإدارة</a>
+    </p>
   </div>
 </footer>
+
+<!-- ============ CART ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="سلة الطلب" aria-hidden="true">
+  <header class="cart-head">
+    <h2>سلة الطلب</h2>
+    <button class="cart-close" type="button" aria-label="إغلاق السلة">×</button>
+  </header>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <a class="fab-wa" data-wa-link href="#order" aria-label="اطلب على واتساب">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.44 9.44 0 0 0 4.64 1.2h.01c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm0 17.05h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.9.76.77-2.83-.19-.3a7.87 7.87 0 0 1-1.2-4.19c0-4.35 3.54-7.88 7.89-7.88 2.1 0 4.08.82 5.57 2.31a7.83 7.83 0 0 1 2.31 5.58c0 4.35-3.54 7.82-7.93 7.82Zm4.33-5.86c-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28Z" fill="currentColor"/></svg>
 </a>
 
-<script type="module" src="assets/js/scene.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop.js"></script>
 <script src="assets/js/main.js" defer></script>
+<script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>

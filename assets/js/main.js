@@ -1,13 +1,12 @@
 /* =========================================================
-   فرحة بحري — سكربت الواجهة
+   فرحة بحري — سكربت الواجهة (هيدر، ظهور، فورم الطلب المخصوص)
    ========================================================= */
 
 (function () {
   'use strict';
 
-  /* رقم تجريبي (placeholder) — للعرض فقط */
-  var PHONE = '201000000000';
-  var PHONE_PRETTY = '0100 0000 0000';
+  var F = window.Farha;
+  var settings = F ? F.load().settings : { phone: '201000000000', brand: 'فرحة بحري' };
 
   /* ---------- header state ---------- */
   var header = document.getElementById('siteHeader');
@@ -34,19 +33,12 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- WhatsApp links ---------- */
-  var intro = 'أهلاً فرحة بحري، عايز أستفسر عن توزيعات مناسبة.';
-  document.querySelectorAll('[data-wa-link]').forEach(function (a) {
-    a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(intro);
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
-
-  /* ---------- order form ---------- */
+  /* ---------- طلب مخصوص → واتساب ---------- */
   var form = document.getElementById('orderForm');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var s = F ? F.load().settings : settings;
       var get = function (id) {
         var el = document.getElementById(id);
         return el ? String(el.value || '').trim() : '';
@@ -63,24 +55,19 @@
         if (parts.length === 3) date = parts[2] + '/' + parts[1] + '/' + parts[0];
       }
 
-      var lines = ['أهلاً فرحة بحري، عايز أطلب توزيعات:'];
+      var lines = ['أهلاً ' + s.brand + '، عايز أطلب توزيعات:'];
       if (name) lines.push('الاسم: ' + name);
       lines.push('المناسبة: ' + occasion);
       if (date) lines.push('التاريخ: ' + date);
       if (count) lines.push('العدد: ' + count);
       if (notes) lines.push('ملاحظات: ' + notes);
 
-      var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+      var url = 'https://wa.me/' + s.phone + '?text=' + encodeURIComponent(lines.join('\n'));
       window.open(url, '_blank', 'noopener');
     });
   }
 
-  /* ---------- keep the placeholder number consistent ---------- */
-  document.querySelectorAll('.js-phone').forEach(function (el) {
-    el.textContent = PHONE_PRETTY;
-  });
-
-  /* ---------- one FAQ open at a time ---------- */
+  /* ---------- سؤال واحد مفتوح في نفس الوقت ---------- */
   var faqItems = document.querySelectorAll('.faq details');
   faqItems.forEach(function (d) {
     d.addEventListener('toggle', function () {
