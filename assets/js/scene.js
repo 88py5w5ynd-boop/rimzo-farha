@@ -303,7 +303,7 @@ function boot() {
     lid.position.z = -0.55 * l2;
     lid.rotation.x = -0.55 * l1 - 0.3 * l2;
     lid.rotation.z = 0.28 * l2;
-    lidMat.opacity = 1 - seg(p, 0.56, 0.8);
+    lidMat.opacity = 1 - seg(p, 0.4, 0.6);
     lidMatSide.opacity = lidMat.opacity;
     lid.visible = lidMat.opacity > 0.02;
 
