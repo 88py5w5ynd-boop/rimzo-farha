@@ -42,7 +42,7 @@ function boot() {
   } catch (e) { return; }
 
   renderer.setPixelRatio(maxDPR());
-  renderer.setClearAlpha(0);
+  renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -101,6 +101,27 @@ function boot() {
 
   const group = new THREE.Group();
   scene.add(group);
+
+  /* ---------- هالة دافية ورا المشهد ---------- */
+  (function halo() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(128, 128, 8, 128, 128, 126);
+    rg.addColorStop(0, 'rgba(214,169,74,.30)');
+    rg.addColorStop(0.34, 'rgba(192,85,58,.10)');
+    rg.addColorStop(0.62, 'rgba(0,0,0,0)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(7, 7),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+    );
+    m.position.set(0, 1.7, -3.4);
+    scene.add(m);
+  })();
 
   /* ---------- table ---------- */
   const table = new THREE.Mesh(
@@ -331,8 +352,8 @@ function boot() {
     camera.aspect = aspect;
     const portrait = aspect < 1;
     camera.fov = portrait ? 45 : 34;
-    camera.position.set(0, portrait ? 2.55 : 2.3, portrait ? 6.2 : 5.45);
-    camera.lookAt(0, 0.95, 0);
+    camera.position.set(0, portrait ? 2.5 : 2.3, portrait ? 5.15 : 5.45);
+    camera.lookAt(0, 0.9, 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }
