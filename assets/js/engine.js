@@ -25,24 +25,28 @@
     var cached = localStorage.getItem(KEY);
     if (cached) DATA = merge(DEF, JSON.parse(cached));
   } catch (e) {}
-  try {
-    var x = new XMLHttpRequest();
-    x.open('GET', SUPA + '/rest/v1/site_data?site_id=eq.' + encodeURIComponent(M.site) +
-      '&key=eq.' + encodeURIComponent(KEY) + '&select=value', false);
-    x.setRequestHeader('apikey', ANON);
-    x.setRequestHeader('Authorization', 'Bearer ' + ANON);
-    x.send();
-    if (x.status === 200) {
-      var rows = JSON.parse(x.responseText || '[]');
-      if (rows.length && rows[0].value) {
+  window.DATA = DATA;
+
+  function pullCloud(done) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch(SUPA + '/rest/v1/site_data?site_id=eq.' + encodeURIComponent(M.site) +
+      '&key=eq.' + encodeURIComponent(KEY) + '&select=value',
+      { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        clearTimeout(timer);
+        if (!rows || !rows.length || !rows[0].value) return done(false);
         var v = rows[0].value;
         var obj = typeof v === 'string' ? JSON.parse(v) : v;
-        DATA = merge(DEF, obj);
+        var next = merge(DEF, obj);
+        var changed = JSON.stringify(next) !== JSON.stringify(DATA);
+        DATA = next; window.DATA = next;
         try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) {}
-      }
-    }
-  } catch (e) {}
-  window.DATA = DATA;
+        done(changed);
+      })
+      .catch(function () { clearTimeout(timer); done(false); });
+  }
 
   function get(path) {
     var p = String(path).split('.'), o = DATA, i;
@@ -214,15 +218,20 @@
     if (y) y.textContent = new Date().getFullYear();
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function paint() {
     bind();
     if (window.afterBind) window.afterBind();
     revealInit();
     counters();
     parallax();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    paint();
     chrome();
     orderForm();
     copyYear();
+    pullCloud(function (changed) { if (changed) paint(); });
   });
 
   window.Cloud = {
