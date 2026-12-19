@@ -1,4 +1,4 @@
-window.SITE_META = { site: 'farha', key: 'farha_store_v1', title: 'لوحة إدارة فرحة', owner: 'owner@rimzo.shop' };
+window.SITE_META = { site: 'farha', key: 'farha.v2', title: 'لوحة إدارة فرحة', owner: 'owner@rimzo.shop' };
 
 window.DEFAULTS = {
   brand: {
