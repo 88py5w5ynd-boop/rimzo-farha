@@ -3,192 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الإدارة — فرحة بحري</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E1B18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1B18'/%3E%3Cpath d='M16 9.5v13M9.5 16h13' stroke='%23D6A94A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<title>لوحة الإدارة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff'>ر</text></svg>">
 <link rel="stylesheet" href="assets/css/admin.css">
 </head>
-<body class="ad-body">
+<body>
 
-<header class="ad-head">
-  <div class="ad-head-in">
-    <a class="ad-brand" href="index.html">
-      <span class="ad-brand-name" data-brand>فرحة بحري</span>
-      <small>لوحة الإدارة</small>
-    </a>
-    <div class="ad-head-actions">
-      <a class="ad-btn" href="index.html" target="_blank" rel="noopener">الموقع</a>
-      <button class="ad-btn" id="logoutBtn" hidden>خروج</button>
-    </div>
-  </div>
-</header>
-
-<main class="ad-main">
-
-  <!-- ============ دخول ============ -->
-  <section id="gate" class="gate" hidden>
-    <form id="loginForm" class="gate-card">
-      <h1>لوحة الإدارة</h1>
-      <p class="gate-sub">ادخل الباسورد عشان تعدّل المنتجات والأقسام والعروض.</p>
-      <label for="passInput">الباسورد</label>
-      <input id="passInput" class="ad-input" type="password" autocomplete="current-password" required>
-      <p id="loginError" class="gate-err" hidden></p>
-      <button class="ad-btn ad-btn-primary ad-btn-wide" type="submit">دخول</button>
-      <p class="gate-hint" id="gateHint" hidden>الباسورد الافتراضي <b>farha2026</b> — غيّره من الإعدادات بعد أول دخول.</p>
-    </form>
-  </section>
-
-  <!-- ============ اللوحة ============ -->
-  <section id="panel" hidden>
-    <nav class="ad-tabs" aria-label="أقسام اللوحة">
-      <button class="ad-tab is-on" data-tab="products">المنتجات</button>
-      <button class="ad-tab" data-tab="sections">الأقسام</button>
-      <button class="ad-tab" data-tab="offers">العروض</button>
-      <button class="ad-tab" data-tab="settings">الإعدادات</button>
-      <button class="ad-tab" data-tab="backup">نسخة احتياطية</button>
-    </nav>
-
-    <!-- المنتجات -->
-    <div class="ad-view" data-view="products">
-      <div class="ad-view-head">
-        <h2>المنتجات</h2>
-        <button class="ad-btn ad-btn-primary" id="addProduct" type="button">+ إضافة منتج</button>
-      </div>
-      <p class="ad-help">رتّب المنتجات بالأسهم جوه كل قسم. الترتيب هو اللي الزائر هيشوفه.</p>
-      <div class="ad-list" id="productList"></div>
-    </div>
-
-    <!-- الأقسام -->
-    <div class="ad-view" data-view="sections" hidden>
-      <div class="ad-view-head"><h2>الأقسام</h2></div>
-      <form id="sectionForm" class="ad-inline-form">
-        <input id="newSectionName" class="ad-input" placeholder="اسم قسم جديد (مثال: تخرج)" aria-label="اسم قسم جديد">
-        <button class="ad-btn ad-btn-primary" type="submit">إضافة</button>
-      </form>
-      <div class="ad-list" id="sectionList"></div>
-    </div>
-
-    <!-- العروض -->
-    <div class="ad-view" data-view="offers" hidden>
-      <div class="ad-view-head"><h2>العروض</h2></div>
-      <p class="ad-help">خصم على منتج، أو خصم على قسم كله، أو «اشتري ٢ والتالت هدية» — بيتحسب أوتوماتيك في السلة.</p>
-      <form id="offerForm" class="ad-form">
-        <div class="ad-field">
-          <label for="oScope">العرض على</label>
-          <select id="oScope" class="ad-input">
-            <option value="section">قسم كامل</option>
-            <option value="product">منتج واحد</option>
-          </select>
-        </div>
-        <div class="ad-field">
-          <label for="oTarget">اختار</label>
-          <select id="oTarget" class="ad-input"></select>
-        </div>
-        <div class="ad-field">
-          <label for="oType">نوع العرض</label>
-          <select id="oType" class="ad-input">
-            <option value="percent">خصم بنسبة ٪</option>
-            <option value="bogo">اشتري ٢ والتالت هدية</option>
-          </select>
-        </div>
-        <div class="ad-field" id="oValueWrap">
-          <label for="oValue">نسبة الخصم ٪</label>
-          <input id="oValue" class="ad-input" type="number" min="1" max="99" value="15">
-        </div>
-        <button class="ad-btn ad-btn-primary ad-btn-wide" type="submit">إضافة العرض</button>
-      </form>
-      <div class="ad-list" id="offerList"></div>
-    </div>
-
-    <!-- الإعدادات -->
-    <div class="ad-view" data-view="settings" hidden>
-      <div class="ad-view-head"><h2>الإعدادات</h2></div>
-      <form id="settingsForm" class="ad-form">
-        <div class="ad-field"><label for="sBrand">اسم المحل</label><input id="sBrand" class="ad-input"></div>
-        <div class="ad-field"><label for="sTagline">السطر التعريفي</label><input id="sTagline" class="ad-input"></div>
-        <div class="ad-grid2">
-          <div class="ad-field"><label for="sPhone">رقم واتساب (بكود الدولة)</label><input id="sPhone" class="ad-input" dir="ltr" inputmode="tel" placeholder="201000000000"></div>
-          <div class="ad-field"><label for="sPhonePretty">الرقم اللي بيتعرض</label><input id="sPhonePretty" class="ad-input" dir="ltr" placeholder="0100 0000 0000"></div>
-        </div>
-        <div class="ad-field"><label for="sCurrency">العملة</label><input id="sCurrency" class="ad-input"></div>
-        <div class="ad-field"><label for="sHours">المواعيد</label><input id="sHours" class="ad-input"></div>
-        <div class="ad-field"><label for="sArea">المكان والتوصيل</label><input id="sArea" class="ad-input"></div>
-        <button class="ad-btn ad-btn-primary" type="submit">حفظ الإعدادات</button>
-        <p class="ad-saved" id="settingsSaved" hidden></p>
-      </form>
-
-      <div class="ad-sep"></div>
-
-      <form id="passForm" class="ad-form">
-        <h3>تغيير باسورد اللوحة</h3>
-        <div class="ad-grid2">
-          <div class="ad-field"><label for="curPass">الباسورد الحالي</label><input id="curPass" class="ad-input" type="password" autocomplete="current-password"></div>
-          <div class="ad-field"><label for="newPass">الباسورد الجديد</label><input id="newPass" class="ad-input" type="password" autocomplete="new-password"></div>
-        </div>
-        <button class="ad-btn ad-btn-primary" type="submit">تغيير الباسورد</button>
-        <p class="ad-saved" id="passSaved" hidden></p>
-      </form>
-    </div>
-
-    <!-- نسخة احتياطية -->
-    <div class="ad-view" data-view="backup" hidden>
-      <div class="ad-view-head"><h2>نسخة احتياطية</h2></div>
-      <p class="ad-help">البيانات متخزنة على الجهاز ده بس (في المتصفح). نزّل نسخة كل فترة، ولو غيّرت الموبايل أو مسحت بيانات المتصفح استوردها من هنا.</p>
-      <div class="ad-stack">
-        <button class="ad-btn ad-btn-primary" id="exportBtn" type="button">نزّل نسخة (JSON)</button>
-        <label class="ad-btn" for="importFile">استورد نسخة</label>
-        <input id="importFile" type="file" accept="application/json,.json" hidden>
-        <button class="ad-btn ad-btn-danger" id="resetBtn" type="button">رجوع للبيانات الأصلية</button>
-      </div>
-    </div>
-  </section>
-
-  <noscript><p class="ad-help">اللوحة محتاجة JavaScript شغال في المتصفح.</p></noscript>
-</main>
-
-<!-- محرر المنتج -->
-<div class="ad-modal" id="productEditor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
-  <form class="ad-modal-card" id="productForm">
-    <h2 id="editorTitle">منتج جديد</h2>
-
-    <div class="ad-field"><label for="pName">الاسم</label><input id="pName" class="ad-input" required></div>
-    <div class="ad-field"><label for="pDesc">الوصف</label><textarea id="pDesc" class="ad-input" rows="2"></textarea></div>
-
-    <div class="ad-grid2">
-      <div class="ad-field"><label for="pPrice">السعر</label><input id="pPrice" class="ad-input" type="number" min="0" step="1" inputmode="numeric" required></div>
-      <div class="ad-field"><label for="pOrder">الترتيب</label><input id="pOrder" class="ad-input" type="number" min="1" step="1" inputmode="numeric"></div>
-    </div>
-
-    <div class="ad-field"><label for="pSection">القسم</label><select id="pSection" class="ad-input"></select></div>
-
-    <div class="ad-field">
-      <label>الصورة</label>
-      <div class="ad-img-row">
-        <div class="ad-preview" id="pPreview"><span>مفيش صورة</span></div>
-        <div class="ad-img-actions">
-          <label class="ad-btn" for="pImage">اختار صورة من الجهاز</label>
-          <input id="pImage" type="file" accept="image/*" hidden>
-          <button type="button" class="ad-btn ad-btn-danger" id="pRemoveImg" hidden>امسح الصورة</button>
-          <small>بتتصغّر أوتوماتيك وبتتخزن مع المنتج.</small>
-        </div>
-      </div>
-    </div>
-
-    <label class="ad-check"><input type="checkbox" id="pVisible" checked> ظاهر في المتجر</label>
-
-    <div class="ad-modal-actions">
-      <button type="button" class="ad-btn" data-close-editor>إلغاء</button>
-      <button type="submit" class="ad-btn ad-btn-primary">حفظ</button>
-    </div>
-    <button type="button" class="ad-btn ad-btn-danger ad-btn-wide" id="pDelete" hidden>مسح المنتج</button>
+<div id="login" class="login">
+  <form id="login-form" class="loginbox">
+    <h1>لوحة الإدارة</h1>
+    <p id="site-name" class="sub"></p>
+    <label class="fld">
+      <span>كلمة السر</span>
+      <input id="pw" type="password" autocomplete="current-password" required>
+    </label>
+    <button id="login-btn" class="btn wide" type="submit">دخول</button>
+    <p class="note">الدخول لصاحب المحل بس.</p>
   </form>
 </div>
 
-<script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/admin.js?v=2"></script>
+<div id="app" hidden>
+  <header class="topbar">
+    <strong id="site-name2"></strong>
+    <div class="actions">
+      <button id="view" class="btn ghost" type="button">الموقع</button>
+      <button id="logout" class="btn ghost" type="button">خروج</button>
+      <button id="save" class="btn" type="button">حفظ</button>
+    </div>
+  </header>
+  <main id="panels"></main>
+  <footer class="foot">أي تعديل بتعمله هنا بيظهر للزوار على طول بعد ما تدوس حفظ.</footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/admin.js"></script>
 </body>
 </html>
