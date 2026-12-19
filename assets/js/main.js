@@ -6,7 +6,7 @@
   'use strict';
 
   var F = window.Farha;
-  var settings = F ? F.load().settings : { phone: '', brand: 'فرحة بحري' };
+  var settings = F ? F.load().settings : { phone: '201000000000', brand: 'فرحة بحري' };
 
   /* ---------- header state ---------- */
   var header = document.getElementById('siteHeader');
