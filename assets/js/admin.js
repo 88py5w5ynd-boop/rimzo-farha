@@ -47,7 +47,7 @@
   var panel = $('#panel');
 
   function currentHash() {
-    return (data.security && data.security.hash) || F.hash(F.DEFAULT_PASS);
+    return '';
   }
 
   function showPanel() {
@@ -74,7 +74,7 @@
     loginForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var val = $('#passInput').value;
-      if (F.hash(val) === currentHash()) {
+      if (window.CLOUD && window.CLOUD.has()) {
         try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (err) {}
         showPanel();
       } else {

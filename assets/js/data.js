@@ -9,7 +9,7 @@
 
   var STORE_KEY = 'farha_store_v1';
   var CART_KEY = 'farha_cart_v1';
-  var DEFAULT_PASS = 'farha2026';
+  var DEFAULT_PASS = '';
 
   function hash(str) {
     var h = 2166136261 >>> 0;
